@@ -3,10 +3,9 @@
 > 本看板随每个阶段实时更新。
 
 ## 正在执行（In Progress）
-- [ ] **M1 / Demo01_BasicCombat**：创建独立 UE 5.8 工程、实现 ASC/AttributeSet/GE/GA/HUD 与完整战斗循环、编译、资产生成、自动化验证、编写教学文档并提交
+- [ ] **M2 / Demo02_AbilityCostCooldown**：技能资源消耗、冷却、Tag 阻塞/取消、Enhanced Input Tag 驱动与战斗玩法
 
 ## 待完成（Pending）
-- [ ] **M2 / Demo02_AbilityCostCooldown**：技能资源消耗、冷却、Tag 阻塞/取消、Enhanced Input Tag 驱动与战斗玩法
 - [ ] **M3 / Demo03_BuffDebuff**：Instant/Duration/Infinite/Periodic GE、Stacking、免疫、净化与 GameplayCue 表现
 - [ ] **M4 / Demo04_RPGProgression**：Base vs Current Value、ExecCalc 伤害计算、MMC、XP/Level 成长与多波次战斗
 - [ ] **M5 / Demo05_ComboCombat**：GameplayEvent、自定义 AbilityTask、连招窗口、输入缓存、闪避取消与受击打断
@@ -19,6 +18,7 @@
 - [x] **M0.1 环境与仓库诊断**：克隆仓库、检测 UE 5.8.4 与 VS2022 工具链、验证 GitHub 推送权限、分析既有 `MyProject3` 源码与资产
 - [x] **M0.2 确认关键架构决策**：与用户确认采用 UE 5.8.4 + 8 个独立工程目录，保留原有 `MyProject3` 不动
 - [x] **M0.3 建立项目规划与管理体系**：更新 `.gitignore`、创建 `LICENSE`、`README.md` 与 `Docs/` 下全部规划、路线、架构、工作流、测试与验证文档
+- [x] **M1 / Demo01_BasicCombat**：完成独立 UE 5.8 工程、ASC/AttributeSet/Meta Attribute/GE/GA/HUD 战斗循环、UBT 编译通过、Editor 资产生成（10 个 `.uasset`/`.umap`）、AutomationTest 2/2 PASS、20 节教学 README 与 Git Commit
 
 ## 阻塞任务（Blocked）
 - （当前无阻塞任务）

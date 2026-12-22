@@ -15,7 +15,7 @@
 
 | Demo | 代码实现 | UE 5.8 UBT 编译 | Editor 资产生成 (.umap/.uasset) | UE 5.8 AutomationTest / 玩法验证 | 教学 README & 图表 | Git Commit | 备注 / 限制 |
 |------|----------|-----------------|----------------------------------|----------------------------------|--------------------|------------|-------------|
-| Demo01_BasicCombat | 待开发 | 未执行 | 未执行 | 未执行 | 未执行 | 未提交 | - |
+| Demo01_BasicCombat | 完成 | PASS (0 错) | PASS (10 资产, 121KB) | PASS (2/2 AutomationTest) | 完成 (20 节 + 3 图) | 已提交 | 人工交互 PIE 可在编辑器按 Alt+P 体验 |
 | Demo02_AbilityCostCooldown | 待开发 | 未执行 | 未执行 | 未执行 | 未执行 | 未提交 | - |
 | Demo03_BuffDebuff | 待开发 | 未执行 | 未执行 | 未执行 | 未执行 | 未提交 | - |
 | Demo04_RPGProgression | 待开发 | 未执行 | 未执行 | 未执行 | 未执行 | 未提交 | - |
@@ -28,4 +28,14 @@
 
 ## 3. 详细验证日志（按 Demo 追加）
 
-（将在每个 Demo 完成编译与测试后，如实记录实际命令、退出码、通过用例数与发现修复的问题。）
+### Demo01_BasicCombat（2026-12-22）
+- **UBT 编译**：`Build.bat Demo01_BasicCombatEditor Win64 Development -NoUBA` → `Result: Succeeded`（退出码 `0`）。
+- **修复记录**：
+  1. 在 UE 5.8 `UGameplayEffect` CDO 构造函数中，将 `FindOrAddComponent<UTargetTagsGameplayEffectComponent>()` 修正为 `CreateDefaultSubobject<UTargetTagsGameplayEffectComponent>()` + `GEComponents.Add(...)`，解决了 CDO 初始化期 `NewObject(..., NAME_None)` 断言崩溃。
+  2. 在 `FScopedTestWorld` 中补充 `UGameInstance` 绑定，确保独立测试世界正确初始化 `AGameModeBase`。
+  3. 资产生成脚本适配 UE 5.8 `DataAssetFactory` 与 `unreal.Key().import_text(...)`。
+- **Editor 资产生成**：`UnrealEditor-Cmd.exe -ExecutePythonScript=Scripts/GenerateAssets.py` → 退出码 `0`，生成 `Map_Demo01.umap`、`IMC_Demo01.uasset`、5 个 `IA_*.uasset` 与 3 个 `BP_*.uasset`（总计 121 KB）。
+- **Automation Tests**：`Automation RunTests UEGASTutorial.Demo01` → 退出码 `0`：
+  - `UEGASTutorial.Demo01.GASCorePipeline`：**Success**
+  - `UEGASTutorial.Demo01.FullCombatLoop`：**Success**
+
