@@ -1,0 +1,32 @@
+# 项目进度日志（Progress）
+
+- **当前阶段**：M0 完成 → 即将进入 M1（`Demo01_BasicCombat`）开发
+- **目标引擎版本**：Unreal Engine 5.8.4（`E:\UE_5.8`）
+- **已完成 Demo**：0 / 8
+- **当前正在开发的 Demo**：`Demo01_BasicCombat`
+
+## 已完成的里程碑与 GAS 知识点
+
+| 里程碑 | 状态 | 覆盖的核心 GAS 知识点 |
+|--------|------|------------------------|
+| M0 基础规划与 UE 5.8 API 核验 | 已完成 | 核验 UE 5.8 `BuildSettingsVersion.V7`、`Unreal5_8`、`SetAssetTags`、`GetDynamicSpecSourceTags`、`SetStackingType` 与 `UGameplayEffectComponent` 体系 |
+| Demo01_BasicCombat | 进行中 | ASC、IAbilitySystemInterface、AttributeSet、IncomingDamage、Instant GE、基础 GA、死亡判定、HUD |
+| Demo02_AbilityCostCooldown | 待开始 | GA 生命周期、Cost、Cooldown、Tag 阻塞/取消、Enhanced Input 绑定 |
+| Demo03_BuffDebuff | 待开始 | Instant/Duration/Infinite/Periodic GE、Stacking、Immunity、Removal、GameplayCue |
+| Demo04_RPGProgression | 待开始 | Base vs Current、Modifier、Execution Calculation、MMC、XP & Level 成长 |
+| Demo05_ComboCombat | 待开始 | GameplayEvent、AbilityTask、连招窗口、输入缓存、取消与打断 |
+| Demo06_ElementalCombat | 待开始 | TargetData、Custom GE Context、多目标、元素状态组合反应 |
+| Demo07_MultiplayerCombat | 待开始 | PlayerState ASC、Mixed 复制、LocalPredicted、Prediction Key、服务器权威伤害、联机同步 |
+| Demo08_AdvancedGameplay | 待开始 | 数据驱动技能配置、模块化 GAS 架构、多阶段 Boss 战完整框架 |
+
+## 已解决的问题
+1. **仓库历史保护**：识别到远端仓库根目录已包含 UE 5.3 `MyProject3` 与 403.5MB 资产；采用保留既有目录不动 + 新建 8 个轻量化独立 UE 5.8 工程的方案，避免覆盖且避免 Git 仓库体积膨胀。
+2. **UE 5.8 现代 API 适配**：直接检查 `E:\UE_5.8` 引擎源码头文件，提前规避 UE 5.5–5.7 弃用的 `AbilityTags`、`DynamicAbilityTags`、`StackingType` 直接字段访问问题。
+
+## 未解决的问题
+- 暂无。
+
+## 下一步执行计划
+1. 提交 M0 基础规划文档 Commit。
+2. 完整开发 `Demo01_BasicCombat`（工程配置、C++ GAS 核心、战斗玩法、HUD、Asset 生成脚本、AutomationTest），依次执行编译、资产生成、运行测试、编写 20 节教学文档并提交 Commit。
+3. 持续推进 Demo02 → Demo08，每完成一个 Demo 均执行全套验证与独立 Commit。

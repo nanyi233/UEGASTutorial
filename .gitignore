@@ -1,9 +1,18 @@
-# Unreal Engine Generated Files
+# Unreal Engine Generated Files (root and nested Demo projects)
 Binaries/
 Build/
 Intermediate/
 Saved/
 DerivedDataCache/
+**/Binaries/
+**/Build/
+**/Intermediate/
+**/Saved/
+**/DerivedDataCache/
+.vs/
+**/.vs/
+*.sln
+*.vsconfig
 
 # Visual Studio files
 *.VC.db
@@ -15,6 +24,7 @@ DerivedDataCache/
 
 # Rider files
 .idea/
+**/.idea/
 
 # Compiled Object files
 *.slo
@@ -58,17 +68,23 @@ DerivedDataCache/
 ehthumbs.db
 Thumbs.db
 
-# Unreal Engine specific
+# Unreal Engine assets: ignore stray root temp assets, but track Demo01~Demo08 lightweight Content assets
 *.umap
 *.uasset
 *.uexp
 *.ubulk
 *.uptnl
+!Demo*/Content/**/*.umap
+!Demo*/Content/**/*.uasset
 
-# But keep the project file and source code
+# Keep project files, source code, configs, docs, and editor scripts
 !*.uproject
 !Source/**/*
 !Config/**/*
+!Demo*/**/*.uproject
+!Demo*/Source/**/*
+!Demo*/Config/**/*
+!Demo*/Scripts/**/*
 
 # Local build configurations
 *.user
