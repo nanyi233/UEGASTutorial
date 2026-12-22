@@ -1,0 +1,38 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "NativeGameplayTags.h"
+
+namespace Demo02Tags
+{
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_Skill_LightSlash);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_Skill_HeavyCleave);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_Skill_Dash);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_Skill_Heal);
+
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_Skill_LightSlash);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_Skill_HeavyCleave);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_Skill_Dash);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_Skill_Heal);
+
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Cooldown_Skill_LightSlash);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Cooldown_Skill_HeavyCleave);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Cooldown_Skill_Dash);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Cooldown_Skill_Heal);
+
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Data_Damage);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Data_Heal);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Data_ManaRestore);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Data_Init_MaxHealth);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Data_Init_MaxMana);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Data_Init_MaxStamina);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Data_Init_AttackPower);
+
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(State_Attacking);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(State_Dashing);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(State_Channeling);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(State_Dead);
+
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayCue_Combat_Hit);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayCue_Skill_Heal);
+}

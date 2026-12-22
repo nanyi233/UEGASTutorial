@@ -16,7 +16,7 @@
 | Demo | 代码实现 | UE 5.8 UBT 编译 | Editor 资产生成 (.umap/.uasset) | UE 5.8 AutomationTest / 玩法验证 | 教学 README & 图表 | Git Commit | 备注 / 限制 |
 |------|----------|-----------------|----------------------------------|----------------------------------|--------------------|------------|-------------|
 | Demo01_BasicCombat | 完成 | PASS (0 错) | PASS (10 资产, 121KB) | PASS (2/2 AutomationTest) | 完成 (20 节 + 3 图) | 已提交 | 人工交互 PIE 可在编辑器按 Alt+P 体验 |
-| Demo02_AbilityCostCooldown | 待开发 | 未执行 | 未执行 | 未执行 | 未执行 | 未提交 | - |
+| Demo02_AbilityCostCooldown | 完成 | PASS (0 错) | PASS (14 资产, 134KB) | PASS (2/2 AutomationTest) | 完成 (20 节 + 3 图) | 已提交 | 含 Cost/CD/AlreadyActive/Cancel 全部校验 |
 | Demo03_BuffDebuff | 待开发 | 未执行 | 未执行 | 未执行 | 未执行 | 未提交 | - |
 | Demo04_RPGProgression | 待开发 | 未执行 | 未执行 | 未执行 | 未执行 | 未提交 | - |
 | Demo05_ComboCombat | 待开发 | 未执行 | 未执行 | 未执行 | 未执行 | 未提交 | - |
@@ -38,4 +38,11 @@
 - **Automation Tests**：`Automation RunTests UEGASTutorial.Demo01` → 退出码 `0`：
   - `UEGASTutorial.Demo01.GASCorePipeline`：**Success**
   - `UEGASTutorial.Demo01.FullCombatLoop`：**Success**
+
+### Demo02_AbilityCostCooldown（2026-12-22）
+- **UBT 编译**：`Build.bat Demo02_AbilityCostCooldownEditor Win64 Development -NoUBA` → `Result: Succeeded`（退出码 `0`）。
+- **Editor 资产生成**：`Scripts/GenerateAssets.py` → 退出码 `0`，生成 `Map_Demo02.umap`、`IMC_Demo02.uasset`、9 个 `IA_*.uasset` 与 3 个 `BP_*.uasset`（总计 134 KB）。
+- **Automation Tests**：`Automation RunTests UEGASTutorial.Demo02` → 退出码 `0`：
+  - `UEGASTutorial.Demo02.CostAndCooldown`：**Success**（覆盖 `Already Active`、`On Cooldown (4.0s left)`、`Insufficient Resource` 三类拒绝诊断及 LightSlash 命中回蓝）
+  - `UEGASTutorial.Demo02.CancelAndVictory`：**Success**（覆盖 Dash 强制取消 ChannelHeal 与 4 守卫全清 Victory）
 

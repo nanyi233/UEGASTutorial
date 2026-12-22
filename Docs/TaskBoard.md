@@ -3,10 +3,9 @@
 > 本看板随每个阶段实时更新。
 
 ## 正在执行（In Progress）
-- [ ] **M2 / Demo02_AbilityCostCooldown**：技能资源消耗、冷却、Tag 阻塞/取消、Enhanced Input Tag 驱动与战斗玩法
+- [ ] **M3 / Demo03_BuffDebuff**：Instant/Duration/Infinite/Periodic GE、Stacking、免疫、净化与 GameplayCue 表现
 
 ## 待完成（Pending）
-- [ ] **M3 / Demo03_BuffDebuff**：Instant/Duration/Infinite/Periodic GE、Stacking、免疫、净化与 GameplayCue 表现
 - [ ] **M4 / Demo04_RPGProgression**：Base vs Current Value、ExecCalc 伤害计算、MMC、XP/Level 成长与多波次战斗
 - [ ] **M5 / Demo05_ComboCombat**：GameplayEvent、自定义 AbilityTask、连招窗口、输入缓存、闪避取消与受击打断
 - [ ] **M6 / Demo06_ElementalCombat**：TargetData、自定义 GameplayEffectContext、多目标元素技能与元素反应系统
@@ -19,6 +18,7 @@
 - [x] **M0.2 确认关键架构决策**：与用户确认采用 UE 5.8.4 + 8 个独立工程目录，保留原有 `MyProject3` 不动
 - [x] **M0.3 建立项目规划与管理体系**：更新 `.gitignore`、创建 `LICENSE`、`README.md` 与 `Docs/` 下全部规划、路线、架构、工作流、测试与验证文档
 - [x] **M1 / Demo01_BasicCombat**：完成独立 UE 5.8 工程、ASC/AttributeSet/Meta Attribute/GE/GA/HUD 战斗循环、UBT 编译通过、Editor 资产生成（10 个 `.uasset`/`.umap`）、AutomationTest 2/2 PASS、20 节教学 README 与 Git Commit
+- [x] **M2 / Demo02_AbilityCostCooldown**：完成独立 UE 5.8 工程、4 技能 Cost/Cooldown/Cancel/InputTag 路由、UBT 编译通过、Editor 资产生成（14 个 `.uasset`/`.umap`）、AutomationTest 2/2 PASS、20 节教学 README 与 Git Commit
 
 ## 阻塞任务（Blocked）
 - （当前无阻塞任务）

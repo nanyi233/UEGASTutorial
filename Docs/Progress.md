@@ -1,9 +1,9 @@
 # 项目进度日志（Progress）
 
-- **当前阶段**：M1（`Demo01_BasicCombat`）已完成并验收 → 进入 M2（`Demo02_AbilityCostCooldown`）
+- **当前阶段**：M2（`Demo02_AbilityCostCooldown`）已完成并验收 → 进入 M3（`Demo03_BuffDebuff`）验证
 - **目标引擎版本**：Unreal Engine 5.8.4（`E:\UE_5.8`）
-- **已完成 Demo**：1 / 8（`Demo01_BasicCombat`）
-- **当前正在开发的 Demo**：`Demo02_AbilityCostCooldown`
+- **已完成 Demo**：2 / 8（`Demo01_BasicCombat`, `Demo02_AbilityCostCooldown`）
+- **当前正在开发的 Demo**：`Demo03_BuffDebuff`
 
 ## 已完成的里程碑与 GAS 知识点
 
@@ -11,8 +11,8 @@
 |--------|------|------------------------|
 | M0 基础规划与 UE 5.8 API 核验 | 已完成 | 核验 UE 5.8 `BuildSettingsVersion.V7`、`Unreal5_8`、`SetAssetTags`、`GetDynamicSpecSourceTags`、`SetStackingType` 与 `UGameplayEffectComponent` 体系 |
 | Demo01_BasicCombat | **已完成（编译+资产+测试全通过）** | ASC、IAbilitySystemInterface、AttributeSet、`IncomingDamage` Meta Attribute、Instant/Infinite GE、SetByCaller、UE 5.8 `UTargetTagsGameplayEffectComponent`、基础 GA、死亡阻断、HUD |
-| Demo02_AbilityCostCooldown | 进行中 | GA 生命周期、Cost、Cooldown、Tag 阻塞/取消、Enhanced Input Tag 路由 |
-| Demo03_BuffDebuff | 待开始 | Instant/Duration/Infinite/Periodic GE、Stacking、Immunity、Removal、GameplayCue |
+| Demo02_AbilityCostCooldown | **已完成（编译+资产+测试全通过）** | GA 生命周期、Cost GE、Cooldown GE、`GetDynamicSpecSourceTags` InputTag 路由、`FGameplayEffectQuery` 冷却查询、`CancelAbilitiesWithTag` 取消、`EndAbility(bWasCancelled)` |
+| Demo03_BuffDebuff | 进行中（编译与验证中） | Instant/Duration/Infinite/Periodic GE、Stacking、Immunity、Removal、GameplayCue |
 | Demo04_RPGProgression | 待开始 | Base vs Current、Modifier、Execution Calculation、MMC、XP & Level 成长 |
 | Demo05_ComboCombat | 待开始 | GameplayEvent、AbilityTask、连招窗口、输入缓存、取消与打断 |
 | Demo06_ElementalCombat | 待开始 | TargetData、Custom GE Context、多目标、元素状态组合反应 |

@@ -20,8 +20,8 @@
 | # | 目录 | 主题 | 核心 GAS 知识点 | 状态 |
 |---|------|------|-----------------|------|
 | 01 | [Demo01_BasicCombat](Demo01_BasicCombat/) | 基础战斗 | ASC 初始化、AttributeSet、`IncomingDamage` Meta Attribute、Instant GE、基础 GA、死亡判定、HUD | 已完成 (已验证) |
-| 02 | [Demo02_AbilityCostCooldown](Demo02_AbilityCostCooldown/) | 技能资源与冷却 | GA 生命周期、Cost GE、Cooldown GE、Tag 阻塞/取消、Enhanced Input Tag 驱动、技能状态 UI | 开发中 |
-| 03 | [Demo03_BuffDebuff](Demo03_BuffDebuff/) | Buff 与 Debuff | Instant/Duration/Infinite/Periodic GE、Stacking、免疫、净化移除、GameplayCue 表现 | 规划中 |
+| 02 | [Demo02_AbilityCostCooldown](Demo02_AbilityCostCooldown/) | 技能资源与冷却 | GA 生命周期、Cost GE、Cooldown GE、Tag 阻塞/取消、Enhanced Input Tag 驱动、技能状态 UI | 已完成 (已验证) |
+| 03 | [Demo03_BuffDebuff](Demo03_BuffDebuff/) | Buff 与 Debuff | Instant/Duration/Infinite/Periodic GE、Stacking、免疫、净化移除、GameplayCue 表现 | 开发中 |
 | 04 | [Demo04_RPGProgression](Demo04_RPGProgression/) | RPG 属性成长 | Base vs Current Value、`ExecCalc` 伤害公式、`MMC`、XP 与升级属性成长循环 | 规划中 |
 | 05 | [Demo05_ComboCombat](Demo05_ComboCombat/) | 动作连招系统 | `GameplayEvent`、自定义 `AbilityTask`、连招窗口、输入缓存、闪避取消与受击打断 | 规划中 |
 | 06 | [Demo06_ElementalCombat](Demo06_ElementalCombat/) | 元素技能与交互 | `TargetData`、自定义 `GameplayEffectContext`、多目标技能、元素反应矩阵 | 规划中 |

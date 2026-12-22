@@ -98,3 +98,7 @@ logs/
 # Temporary files
 *.tmp
 *.temp
+__pycache__/
+**/__pycache__/
+*.pyc
+
