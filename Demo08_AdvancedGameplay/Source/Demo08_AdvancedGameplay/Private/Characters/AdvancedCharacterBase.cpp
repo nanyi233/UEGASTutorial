@@ -47,12 +47,16 @@ UAbilitySystemComponent* AAdvancedCharacterBase::GetAbilitySystemComponent() con
 void AAdvancedCharacterBase::BeginPlay()
 {
 	Super::BeginPlay();
-	if (UMaterialInterface* BaseMat = LoadObject<UMaterialInterface>(nullptr, TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial")))
+	// Only tint placeholder basic-shape meshes; preserve custom multi-material medieval armor meshes!
+	if (BodyMesh && BodyMesh->GetStaticMesh() && BodyMesh->GetStaticMesh()->GetName().Contains(TEXT("Cylinder")))
 	{
-		BodyDynamicMat = UMaterialInstanceDynamic::Create(BaseMat, this);
-		BodyDynamicMat->SetVectorParameterValue(TEXT("Color"), BaseBodyColor);
-		BodyMesh->SetMaterial(0, BodyDynamicMat);
-		HeadMesh->SetMaterial(0, BodyDynamicMat);
+		if (UMaterialInterface* BaseMat = LoadObject<UMaterialInterface>(nullptr, TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial")))
+		{
+			BodyDynamicMat = UMaterialInstanceDynamic::Create(BaseMat, this);
+			BodyDynamicMat->SetVectorParameterValue(TEXT("Color"), BaseBodyColor);
+			BodyMesh->SetMaterial(0, BodyDynamicMat);
+			HeadMesh->SetMaterial(0, BodyDynamicMat);
+		}
 	}
 	InitializeGAS();
 }

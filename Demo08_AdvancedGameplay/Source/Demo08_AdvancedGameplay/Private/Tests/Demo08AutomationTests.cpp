@@ -2,7 +2,10 @@
 #include "AbilitySystemGlobals.h"
 #include "Characters/AdvancedBossCharacter.h"
 #include "Characters/AdvancedPlayerCharacter.h"
+#include "Characters/CorruptedSentinelCharacter.h"
+#include "Core/AdvancedGameInstance.h"
 #include "Core/AdvancedGameMode.h"
+#include "World/VillageActors.h"
 #include "Core/Demo08GameplayTags.h"
 #include "Data/AbilitySetDataAsset.h"
 #include "Engine/Engine.h"
@@ -172,6 +175,99 @@ bool FDemo08BossPhasesAndVictoryTest::RunTest(const FString& Parameters)
 	TestEqual(TEXT("GameMode reached Victory state"), GM->GetMatchState(), EAdvMatchState::Victory);
 
 	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+	FDemo08VillageIntegrationAndSaveTest,
+	"UEGASTutorial.Demo08.VillageIntegrationAndSave",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+
+bool FDemo08VillageIntegrationAndSaveTest::RunTest(const FString& Parameters)
+{
+	// Create test world backed by real UAdvancedGameInstance to verify village quests, GAS buffs, loot, combat & SaveGame!
+	UWorld* W = UWorld::CreateWorld(EWorldType::Game, false, FName(TEXT("Demo08VillageTestWorld")));
+	FWorldContext& Ctx = GEngine->CreateNewWorldContext(EWorldType::Game);
+	Ctx.SetCurrentWorld(W);
+	UAdvancedGameInstance* GI = NewObject<UAdvancedGameInstance>(GEngine);
+	GI->AddToRoot();
+	GI->ResetProgress();
+	Ctx.OwningGameInstance = GI;
+	W->SetGameInstance(GI);
+	W->GetWorldSettings()->DefaultGameMode = AAdvancedGameMode::StaticClass();
+	FURL URL;
+	W->InitializeActorsForPlay(URL);
+	W->SetGameMode(URL);
+	W->BeginPlay();
+
+	FActorSpawnParameters SP;
+	SP.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+
+	AAdvancedPlayerCharacter* Player = W->SpawnActor<AAdvancedPlayerCharacter>(AAdvancedPlayerCharacter::StaticClass(), FVector(0.f, 0.f, 100.f), FRotator::ZeroRotator, SP);
+	AVillageNPCActor* Innkeeper = W->SpawnActor<AVillageNPCActor>(AVillageNPCActor::StaticClass(), FVector(120.f, 0.f, 100.f), FRotator::ZeroRotator, SP);
+	AVillageNPCActor* Blacksmith = W->SpawnActor<AVillageNPCActor>(AVillageNPCActor::StaticClass(), FVector(220.f, 0.f, 100.f), FRotator::ZeroRotator, SP);
+	AVillageTreasureChest* Chest = W->SpawnActor<AVillageTreasureChest>(AVillageTreasureChest::StaticClass(), FVector(100.f, 80.f, 100.f), FRotator::ZeroRotator, SP);
+	ACorruptedSentinelCharacter* Sentinel = W->SpawnActor<ACorruptedSentinelCharacter>(ACorruptedSentinelCharacter::StaticClass(), FVector(220.f, 0.f, 100.f), FRotator::ZeroRotator, SP);
+
+	if (Innkeeper) { Innkeeper->NPCRole = EVillageNPCRole::Innkeeper; }
+	if (Blacksmith) { Blacksmith->NPCRole = EVillageNPCRole::Blacksmith; }
+
+	bool bOK = true;
+	if (!Player || !Innkeeper || !Blacksmith || !Chest || !Sentinel) { bOK = false; }
+	else
+	{
+		UAdvancedAttributeSet* PAS = Player->GetAttributeSet();
+		UCombatGASComponent* PASC = Player->GetCombatASC();
+
+		// 1. Loot Hidden Village Chest (+45 Gold, +1 Forge Crystal)
+		const int32 GoldStart = GI->GetGold();
+		Chest->Interact(Player);
+		TestTrue(TEXT("Chest opened & awarded Gold + Forge Crystal"), Chest->IsOpened() && GI->GetGold() > GoldStart && GI->GetForgeCrystals() == 1);
+
+		// 2. Innkeeper Tavern Feast -> applies real GAS UGE_TavernFeastBuff (+30 MaxHP, +6 ATK)
+		const float BaseMaxHP = PAS->GetMaxHealth();
+		const float BaseATK = PAS->GetAttackPower();
+		Innkeeper->Interact(Player);
+		Innkeeper->ExecuteDialogueOption(Player, 1);
+		TestTrue(TEXT("Innkeeper marked Main Quest talked"), GI->HasTalkedToInnkeeper());
+		TestTrue(TEXT("Tavern Feast GAS Buff active (+30 MaxHP, +6 ATK)"),
+			PASC->HasMatchingGameplayTag(Demo08Tags::State_Buff_TavernFeast) &&
+			PAS->GetMaxHealth() >= BaseMaxHP + 29.f &&
+			PAS->GetAttackPower() >= BaseATK + 5.f);
+
+		// 3. Blacksmith Temper Runeblade -> consumes Crystal + Gold, grants permanent GAS Upgrade (+8 ATK, +6 Armor)
+		const float PreForgeATK = PAS->GetAttackPower();
+		Blacksmith->ExecuteDialogueOption(Player, 1);
+		TestEqual(TEXT("Blacksmith upgraded Forge Tier to 1"), GI->GetForgeUpgradeLevel(), 1);
+		TestTrue(TEXT("Blacksmith GAS Upgrade increased AttackPower by +8"), PAS->GetAttackPower() >= PreForgeATK + 7.5f);
+
+		// 4. Health Potion restores HP via GAS
+		PAS->SetHealth(50.f);
+		TestTrue(TEXT("Health Draught consumed"), Player->UseHealthPotion());
+		TestTrue(TEXT("Health Draught healed +60 HP via GAS"), PAS->GetHealth() >= 109.f);
+
+		// 5. Defeat Corrupted Sentinel using existing Demo08 GAS combat pipeline -> awards bounty Gold & quest progress
+		UCombatGASComponent* SASC = Sentinel->GetCombatASC();
+		FGameplayEffectSpecHandle Spec = PASC->MakeOutgoingSpec(UGE_AdvCombatExec::StaticClass(), 1.f, PASC->MakeEffectContext());
+		Spec.Data->SetSetByCallerMagnitude(Demo08Tags::Data_BaseDamage, 400.f);
+		PASC->ApplyGameplayEffectSpecToTarget(*Spec.Data.Get(), SASC);
+		TestTrue(TEXT("Corrupted Sentinel slain via Demo08 GAS"), Sentinel->IsDead());
+		TestEqual(TEXT("Castle Road Sentinel kill count incremented"), GI->GetSentinelsDefeated(), 1);
+
+		// 6. Save & Reload GameInstance progress from disk!
+		const int32 SavedGold = GI->GetGold();
+		TestTrue(TEXT("SaveProgress writes SaveGame to disk"), GI->SaveProgress(TEXT("Map_ElderbrookVillage")));
+		GI->ResetProgress();
+		TestEqual(TEXT("ResetProgress cleared Forge Tier"), GI->GetForgeUpgradeLevel(), 0);
+		TestTrue(TEXT("LoadProgress restores SaveGame from disk"), GI->LoadProgress());
+		TestEqual(TEXT("Restored Forge Tier == 1"), GI->GetForgeUpgradeLevel(), 1);
+		TestEqual(TEXT("Restored Gold matches saved"), GI->GetGold(), SavedGold);
+		TestEqual(TEXT("Restored Sentinel count == 1"), GI->GetSentinelsDefeated(), 1);
+	}
+
+	GEngine->DestroyWorldContext(W);
+	W->DestroyWorld(false);
+	GI->RemoveFromRoot();
+	return bOK;
 }
 
 #endif

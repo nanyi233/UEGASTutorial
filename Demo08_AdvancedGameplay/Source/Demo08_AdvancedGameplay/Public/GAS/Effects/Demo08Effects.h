@@ -19,3 +19,7 @@ UCLASS() class DEMO08_ADVANCEDGAMEPLAY_API UGE_AdvBurning : public UGameplayEffe
 UCLASS() class DEMO08_ADVANCEDGAMEPLAY_API UGE_AdvFrozen : public UGameplayEffect { GENERATED_BODY() public: UGE_AdvFrozen(); };
 UCLASS() class DEMO08_ADVANCEDGAMEPLAY_API UGE_AdvShocked : public UGameplayEffect { GENERATED_BODY() public: UGE_AdvShocked(); };
 UCLASS() class DEMO08_ADVANCEDGAMEPLAY_API UGE_AdvDeadState : public UGameplayEffect { GENERATED_BODY() public: UGE_AdvDeadState(); };
+UCLASS() class DEMO08_ADVANCEDGAMEPLAY_API UGE_TavernFeastBuff : public UGameplayEffect { GENERATED_BODY() public: UGE_TavernFeastBuff(); };
+UCLASS() class DEMO08_ADVANCEDGAMEPLAY_API UGE_BlacksmithUpgrade : public UGameplayEffect { GENERATED_BODY() public: UGE_BlacksmithUpgrade(); };
+UCLASS() class DEMO08_ADVANCEDGAMEPLAY_API UGE_HealthPotion : public UGameplayEffect { GENERATED_BODY() public: UGE_HealthPotion(); };
+UCLASS() class DEMO08_ADVANCEDGAMEPLAY_API UGE_ManaElixir : public UGameplayEffect { GENERATED_BODY() public: UGE_ManaElixir(); };

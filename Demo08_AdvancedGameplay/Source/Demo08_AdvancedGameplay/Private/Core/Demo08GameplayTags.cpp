@@ -41,6 +41,8 @@ namespace Demo08Tags
 	UE_DEFINE_GAMEPLAY_TAG(State_Boss_Phase2, "State.Boss.Phase2");
 	UE_DEFINE_GAMEPLAY_TAG(State_Boss_Phase3, "State.Boss.Phase3");
 	UE_DEFINE_GAMEPLAY_TAG(State_Boss_Staggered, "State.Boss.Staggered");
+	UE_DEFINE_GAMEPLAY_TAG(State_Buff_TavernFeast, "State.Buff.TavernFeast");
+	UE_DEFINE_GAMEPLAY_TAG(State_Buff_ForgeTempered, "State.Buff.ForgeTempered");
 	UE_DEFINE_GAMEPLAY_TAG(State_Dead, "State.Dead");
 
 	UE_DEFINE_GAMEPLAY_TAG(Event_Boss_StaggerBreak, "Event.Boss.StaggerBreak");

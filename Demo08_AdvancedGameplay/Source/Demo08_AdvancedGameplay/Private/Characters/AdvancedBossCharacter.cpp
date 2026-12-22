@@ -60,6 +60,13 @@ void AAdvancedBossCharacter::SetupCharacterGAS()
 void AAdvancedBossCharacter::BeginPlay()
 {
 	Super::BeginPlay();
+	if (UStaticMesh* BossMesh = LoadObject<UStaticMesh>(nullptr, TEXT("/Game/MedievalVillage/Meshes/SM_CorruptedSentinel.SM_CorruptedSentinel")))
+	{
+		BodyMesh->SetStaticMesh(BossMesh);
+		BodyMesh->SetRelativeLocation(FVector(0.f, 0.f, -96.f));
+		BodyMesh->SetRelativeScale3D(FVector(1.55f));
+		HeadMesh->SetVisibility(false);
+	}
 	if (UWorld* W = GetWorld()) { W->GetTimerManager().SetTimer(AITimerHandle, this, &AAdvancedBossCharacter::UpdateBossAI, 0.16f, true, 0.8f); }
 }
 

@@ -6,12 +6,29 @@
 
 ## 1. 项目简介
 
-`Demo08_AdvancedGameplay` 是本系列教程的**终极整合 Capstone 工程**。它不是把前 7 个 Demo 的代码生硬拼在一起，而是演示**真实中大型 UE5 ARPG 项目如何以 GAS 为核心骨架，构建可扩展、数据驱动的 Gameplay Framework**。
+`Demo08_AdvancedGameplay` 是本系列教程的**终极整合 Capstone ARPG 工程**，目前已集成完整可探索、可交互、可存档的**中世纪奇幻山谷村庄区域 `Elderbrook Valley`（`/Game/Maps/Map_ElderbrookVillage`）**，并与原有三阶段 Boss 挑战玩法（`/Game/Maps/Map_Demo08`）无缝融为一体：
+
+### 实机 1920×1080 渲染预览（NVIDIA RTX 3060 12GB 高画质，实测 127.8 FPS）
+
+| 山谷村庄全景与山顶城堡 | 主街与村庄广场 |
+| :---: | :---: |
+| ![Valley Panorama](Docs/Screenshots/03_Preview_ValleyPanorama.jpg) | ![Main Street](Docs/Screenshots/04_Preview_MainStreet_Square.jpg) |
+
+| 石拱桥与城堡山路 | 南门入村实机 HUD | 金狮鹫酒馆 NPC 对话交互 |
+| :---: | :---: | :---: |
+| ![Bridge & Castle](Docs/Screenshots/05_Preview_Bridge_Castle.jpg) | ![South Gate HUD](Docs/Screenshots/01_Gameplay_SouthGate_HUD.jpg) | ![Tavern NPC](Docs/Screenshots/02_Gameplay_TavernNPC_HUD.jpg) |
 
 核心架构亮点：
+- **中世纪奇幻山谷村庄 + 原有 GAS 玩法深度融合**：
+  - 玩家从 **Elderbrook 南门**进入，穿越鹅卵石主街、村庄广场（金狮鹫酒馆、铁匠铺、集市、石井）、**水晶河石拱桥**、松橡森林与蜿蜒**城堡山路**，直抵**山顶城堡大门传送门**进入原三阶段 Boss 圣殿（`Map_Demo08`），并可经圣殿回程传送门返回村庄。
+  - **4 名可互动村民 NPC（全由 GAS 效果驱动）**：酒馆老板 Aldric（提供 Boss 弱点情报与 `+30 MaxHP / +6 ATK` 的 `UGE_TavernFeastBuff` 盛宴 Buff、旅店存档）、铁匠 Borin（消耗金币与探索获得的锻造水晶，通过永久 `UGE_BlacksmithUpgrade` 强化武器 `+8 ATK / +6 Armor` 最高 3 阶）、集市商人 Elara（出售由 GAS `UGE_HealthPotion` / `UGE_ManaElixir` 驱动的生命/法力药水）、桥头守卫队长 Rowan（发布清剿城堡山路 3 名腐化哨兵悬赏任务）。
+  - **5 个隐藏探索宝箱 + 3 名城堡山路巡逻腐化哨兵（完全复用 Demo08 GAS 战斗管线）+ `UAdvancedGameInstance` / `UAdvancedSaveGame` 跨关卡与磁盘存档系统**。
+  - **高性能资产管线**：16 套无缝 PBR 材质（48 张 BaseColor/Normal/Roughness 贴图）、23 个多材质中世纪 3D 模型、HISM 实例化 220+ 棵松橡树/85 块岩石/百余灌木丛，RTX 3060 1080p 高画质实测 **127.8 FPS（1% Low 100.9 FPS）**。
 - **Lyra 风格数据驱动技能包（`UAbilitySetDataAsset`）**：策划只需配置资产即可赋予一整套技能、输入 Tag、冷却 Tag 与初始效果，角色代码不再硬编码具体技能列表。
-- **数据驱动多阶段 Boss（`UBossPhaseDataAsset`）**：3 个阶段（Phase 1 冰霜哨兵 → Phase 2 雷电风暴 → Phase 3 烈焰熔核）的血量阈值、元素弱点、阶段护盾、攻防属性全由配置驱动，通过属性监听自动切阶段。
+- **数据驱动多阶段 Boss（`UBossPhaseDataAsset`）**：3 个阶段（Phase 1 冰霜哨兵 → Phase 2 雷电风暴 → Phase 3 灰烬霸主）的血量阈值、元素弱点、阶段护盾、攻防属性全由配置驱动，通过属性监听自动切阶段。
 - **全管线统一结算（`UExecCalc_AdvancedCombat`）**：一次伤害同时整合：攻防减伤 + 阶段元素弱点（1.5x）+ 元素反应（Melt 2.0x / Overload 1.5x / Superconduct 1.35x）+ 破防易伤（`State.Boss.Staggered` 1.5x）+ 护盾优先吸收 + 无敌闪避免疫（`State.Invulnerable`）。
+
+> **如何进入新村庄与切换 Boss 圣殿**：用 UE 5.8.4 打开 `Demo08_AdvancedGameplay.uproject` 后默认加载 `Map_ElderbrookVillage`，按 `Alt+P` 即可从南门探索；按 `[F]` 与 NPC/宝箱/传送门互动，`[H]`/`[G]` 饮用药水，`[F5]` 快速存档；沿石拱桥与城堡山路登上山顶城堡大门按 `[F]`（或在桥头与 Rowan 对话选 `[1]`）即可带着村庄强化与 Buff 进入 `Map_Demo08` Boss 圣殿，战后经回程传送门返回村庄。
 
 ---
 

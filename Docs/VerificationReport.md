@@ -88,10 +88,17 @@
     - Client 角色（AutonomousProxy）：`[ASC Init] Role=2 NetMode=3 Owner=MPCombatPlayerState_1 Avatar=MPCombatCharacter_0 HP=120 Mana=100`
   - **验证限制说明**：无头双进程验证了真实 UDP 连接、GameMode PostLogin、PlayerState ASC 跨机复制及双角色 `Role=1/2/3` 属性同步；交互式多窗口实时移动对射可在 UE 编辑器 PIE 设置 `Number of Players = 2`、`Play As Listen Server` 体验。
 
-### Demo08_AdvancedGameplay（2026-12-22）
+### Demo08_AdvancedGameplay（2026-12-22 + 中世纪奇幻山谷村庄集成升级）
 - **UBT 编译**：`Build.bat Demo08_AdvancedGameplayEditor Win64 Development -NoUBA` → `Result: Succeeded`（退出码 `0`）。
-- **Editor 资产生成**：`Scripts/GenerateAssets.py` → 退出码 `0`，生成 `Map_Demo08.umap`（圆形柱阵 Boss 竞技场）、`IMC_Demo08.uasset`、8 个 `IA_*.uasset` 与 3 个 `BP_*.uasset`（13 资产，总计 128 KB）。
-- **Automation Tests**：`Automation RunTests UEGASTutorial.Demo08` → 退出码 `0`：
-  - `UEGASTutorial.Demo08.DataDrivenAndStaggerBreak`：**Success**（验证 `UAdvancedAbilitySystemGlobals` 分配 `FAdvancedEffectContext`、`UAbilitySetDataAsset` 授予 5 技能、`InputTag` 路由触发 Frost→Fire Melt + 弱点命中、`StaggerGauge` 满槽通过 `Event.Boss.StaggerBreak` 激活 `UGA_BossStaggered` 进入 `State.Boss.Staggered`，以及 `DodgeShield` 净化 Burning 并赋予护盾和无敌帧）
-  - `UEGASTutorial.Demo08.BossPhasesAndVictory`：**Success**（验证 Boss Phase 1 Frost Sentinel (Weak: FIRE) → Phase 2 Storm Sovereign (Weak: ICE, +120 Shield) → Phase 3 Ashen Overlord (Weak: LIGHTNING, +150 Shield) 自动阶段切换与击杀进入 Victory）
+- **中世纪村庄资产与场景管线**：
+  - `Scripts/BuildMedievalAssets.py` → 生成 16 套 PBR 贴图（48 张 BaseColor/Normal/Roughness）与 23 个多材质中世纪 3D 模型（山谷地形、蜿蜒河面、石拱桥、金狮鹫酒馆、铁匠铺、集市、8 栋木石房屋、山顶城堡、松/橡树、灌木、岩石、木车、宝箱、传送门、中世纪魔剑士/村民/哨兵）。
+  - `Scripts/BuildElderbrookVillage.py` → 导入 UE 5.8 并编译 3 个主材质（`M_MedievalPBR` / `M_WarmEmissive` / `M_RiverWater`）+ 16 套 Material Instance，装配 `Map_ElderbrookVillage.umap`（HISM 实例化 165 棵松树 + 62 棵橡树 + 85 块岩石 + 108 丛灌木）并在 `Map_Demo08.umap` 添加双向回程传送门。
+- **Automation Tests（3/3 全通过）**：`Automation RunTests UEGASTutorial.Demo08` → 退出码 `0`：
+  - `UEGASTutorial.Demo08.DataDrivenAndStaggerBreak`：**Success**
+  - `UEGASTutorial.Demo08.BossPhasesAndVictory`：**Success**
+  - `UEGASTutorial.Demo08.VillageIntegrationAndSave`：**Success**（实测隐藏宝箱拾取、酒馆 `UGE_TavernFeastBuff` +30 MaxHP/+6 ATK、铁匠铺永久 `UGE_BlacksmithUpgrade` +8 ATK、药水 GAS 治疗、城堡山路腐化哨兵 GAS 击杀悬赏及 `SaveGame` 磁盘读写恢复）
+- **RTX 3060 12GB 实机 1920×1080 高画质性能与多轮视觉迭代验证**：
+  - 测试环境：Intel Core i7-10700 @ 2.90GHz / 64GB RAM / NVIDIA GeForce RTX 3060 12GB / D3D12 / 1920×1080 High Scalability（`sg.* = 2`，关闭 VSync）。
+  - 4 轮视觉与技术迭代修复：修复 OBJ 右手系 Y 轴翻转、UE Python `Rotator(roll, pitch, yaw)` 参数序、Roughness 贴图 Linear Color 采样器匹配、移除重复模板静止太阳光消除未构建光照警告、调整西南前 3/4 黄金时刻太阳光照亮城堡与石桥，并采集 5 张 1080p 成品截图存档于 `Demo08_AdvancedGameplay/Docs/Screenshots/`。
+  - **最终实机帧率（576 真实采样帧）**：**平均 `127.8 FPS`（`7.83 ms`）｜1% Low `100.9 FPS`（`9.91 ms`）｜峰值 `160.8 FPS`**，远超 60 FPS 目标。
 

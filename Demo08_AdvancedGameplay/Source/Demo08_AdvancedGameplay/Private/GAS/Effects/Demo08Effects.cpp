@@ -110,3 +110,33 @@ UGE_AdvDeadState::UGE_AdvDeadState()
 	UTargetTagsGameplayEffectComponent* TT = CreateDefaultSubobject<UTargetTagsGameplayEffectComponent>(TEXT("DeadTT")); GEComponents.Add(TT);
 	FInheritedTagContainer TC; TC.Added.AddTag(Demo08Tags::State_Dead); TT->SetAndApplyTargetTagChanges(TC);
 }
+
+UGE_TavernFeastBuff::UGE_TavernFeastBuff()
+{
+	DurationPolicy = EGameplayEffectDurationType::Infinite;
+	AddAdvMod(Modifiers, UAdvancedAttributeSet::GetMaxHealthAttribute(), 30.f);
+	AddAdvMod(Modifiers, UAdvancedAttributeSet::GetAttackPowerAttribute(), 6.f);
+	UTargetTagsGameplayEffectComponent* TT = CreateDefaultSubobject<UTargetTagsGameplayEffectComponent>(TEXT("TavernTT")); GEComponents.Add(TT);
+	FInheritedTagContainer TC; TC.Added.AddTag(Demo08Tags::State_Buff_TavernFeast); TT->SetAndApplyTargetTagChanges(TC);
+}
+
+UGE_BlacksmithUpgrade::UGE_BlacksmithUpgrade()
+{
+	DurationPolicy = EGameplayEffectDurationType::Infinite;
+	AddAdvMod(Modifiers, UAdvancedAttributeSet::GetAttackPowerAttribute(), 8.f);
+	AddAdvMod(Modifiers, UAdvancedAttributeSet::GetArmorAttribute(), 6.f);
+	UTargetTagsGameplayEffectComponent* TT = CreateDefaultSubobject<UTargetTagsGameplayEffectComponent>(TEXT("ForgeTT")); GEComponents.Add(TT);
+	FInheritedTagContainer TC; TC.Added.AddTag(Demo08Tags::State_Buff_ForgeTempered); TT->SetAndApplyTargetTagChanges(TC);
+}
+
+UGE_HealthPotion::UGE_HealthPotion()
+{
+	DurationPolicy = EGameplayEffectDurationType::Instant;
+	AddAdvMod(Modifiers, UAdvancedAttributeSet::GetHealthAttribute(), 60.f);
+}
+
+UGE_ManaElixir::UGE_ManaElixir()
+{
+	DurationPolicy = EGameplayEffectDurationType::Instant;
+	AddAdvMod(Modifiers, UAdvancedAttributeSet::GetManaAttribute(), 50.f);
+}
