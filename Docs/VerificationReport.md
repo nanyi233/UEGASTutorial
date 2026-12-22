@@ -17,7 +17,7 @@
 |------|----------|-----------------|----------------------------------|----------------------------------|--------------------|------------|-------------|
 | Demo01_BasicCombat | 完成 | PASS (0 错) | PASS (10 资产, 121KB) | PASS (2/2 AutomationTest) | 完成 (20 节 + 3 图) | 已提交 | 人工交互 PIE 可在编辑器按 Alt+P 体验 |
 | Demo02_AbilityCostCooldown | 完成 | PASS (0 错) | PASS (14 资产, 134KB) | PASS (2/2 AutomationTest) | 完成 (20 节 + 3 图) | 已提交 | 含 Cost/CD/AlreadyActive/Cancel 全部校验 |
-| Demo03_BuffDebuff | 待开发 | 未执行 | 未执行 | 未执行 | 未执行 | 未提交 | - |
+| Demo03_BuffDebuff | 完成 | PASS (0 错) | PASS (13 资产, 126KB) | PASS (2/2 AutomationTest) | 完成 (20 节 + 3 图) | 已提交 | 含 Stacking/Shield/Slow/Cleanse/Immunity 校验 |
 | Demo04_RPGProgression | 待开发 | 未执行 | 未执行 | 未执行 | 未执行 | 未提交 | - |
 | Demo05_ComboCombat | 待开发 | 未执行 | 未执行 | 未执行 | 未执行 | 未提交 | - |
 | Demo06_ElementalCombat | 待开发 | 未执行 | 未执行 | 未执行 | 未执行 | 未提交 | - |
@@ -45,4 +45,12 @@
 - **Automation Tests**：`Automation RunTests UEGASTutorial.Demo02` → 退出码 `0`：
   - `UEGASTutorial.Demo02.CostAndCooldown`：**Success**（覆盖 `Already Active`、`On Cooldown (4.0s left)`、`Insufficient Resource` 三类拒绝诊断及 LightSlash 命中回蓝）
   - `UEGASTutorial.Demo02.CancelAndVictory`：**Success**（覆盖 Dash 强制取消 ChannelHeal 与 4 守卫全清 Victory）
+
+### Demo03_BuffDebuff（2026-12-22）
+- **UBT 编译**：`Build.bat Demo03_BuffDebuffEditor Win64 Development -NoUBA` → `Result: Succeeded`（退出码 `0`）。
+- **修复记录**：发现 UE 5.8.4 `GameplayEffect.h` 中 `SetStackingType()` 缺失 `UE_API` 导出导致 LNK2019，改用 `PRAGMA_DISABLE_DEPRECATION_WARNINGS` 直接赋值 `StackingType` 并在教学文档中记录。
+- **Editor 资产生成**：`Scripts/GenerateAssets.py` → 退出码 `0`，生成 `Map_Demo03.umap`、`IMC_Demo03.uasset`、8 个 `IA_*.uasset` 与 3 个 `BP_*.uasset`（总计 126 KB）。
+- **Automation Tests**：`Automation RunTests UEGASTutorial.Demo03` → 退出码 `0`：
+  - `UEGASTutorial.Demo03.StackingShieldSlow`：**Success**（验证 Infinite Vigor +20 MaxHP、Poison 5 层上限、FrostSlow 同步 MaxWalkSpeed 320、Shield 60 吸收 80 伤害溢出 20）
+  - `UEGASTutorial.Demo03.CleanseImmunityVictory`：**Success**（验证 RemoveOtherGE 净化双 Debuff、ImmunityGE 拦截后续中毒、全清 3 守卫 Victory）
 
