@@ -1,0 +1,52 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "NativeGameplayTags.h"
+
+namespace Demo08Tags
+{
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_Adv_LightCombo);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_Adv_FireBurst);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_Adv_FrostWave);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_Adv_StormStrike);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_Adv_DodgeShield);
+
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_Adv_Combat);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_Adv_LightCombo);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_Adv_FireBurst);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_Adv_FrostWave);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_Adv_StormStrike);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_Adv_DodgeShield);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_Boss_Strike);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_Boss_Staggered);
+
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Cooldown_Adv_FireBurst);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Cooldown_Adv_FrostWave);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Cooldown_Adv_StormStrike);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Cooldown_Adv_DodgeShield);
+
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Damage_Element_Physical);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Damage_Element_Fire);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Damage_Element_Ice);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Damage_Element_Lightning);
+
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Effect_Debuff);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Status_Element_Burning);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Status_Element_Frozen);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Status_Element_Shocked);
+
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Reaction_Melt);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Reaction_Overload);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Reaction_Superconduct);
+
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(State_Invulnerable);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(State_Boss_Phase1);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(State_Boss_Phase2);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(State_Boss_Phase3);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(State_Boss_Staggered);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(State_Dead);
+
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Event_Boss_StaggerBreak);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Data_BaseDamage);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Data_StaggerDamage);
+}

@@ -3,10 +3,10 @@
 > 本看板随每个阶段实时更新。
 
 ## 正在执行（In Progress）
-- [ ] **M8 / Demo08_AdvancedGameplay**：数据驱动 3 阶段 Boss 战完整 GAS Gameplay Framework
+- （全部 8 个 Demo 与 M9 发布均已完成）
 
 ## 待完成（Pending）
-- [ ] **M9 / 最终审计与发布**：汇总文档、校验无敏感信息与产物泄漏、推送至 `https://github.com/nanyi233/UEGASTutorial`
+- （无待完成任务）
 
 ## 已完成（Done）
 - [x] **M0.1 环境与仓库诊断**：克隆仓库、检测 UE 5.8.4 与 VS2022 工具链、验证 GitHub 推送权限、分析既有 `MyProject3` 源码与资产
@@ -19,6 +19,8 @@
 - [x] **M5 / Demo05_ComboCombat**：完成独立 UE 5.8 工程、自定义 AbilityTask/WaitGameplayEvent/3段连招/输入缓存/重击派生/闪避取消/受击打断、UBT 编译通过、Editor 资产生成（11 资产）、AutomationTest 2/2 PASS、20 节教学 README 与 Git Commit
 - [x] **M6 / Demo06_ElementalCombat**：完成独立 UE 5.8 工程、TargetData 多目标/Custom EffectContext/AbilitySystemGlobals/Melt+Overload+Superconduct、UBT 编译通过、Editor 资产生成（11 资产）、AutomationTest 2/2 PASS、20 节教学 README 与 Git Commit
 - [x] **M7 / Demo07_MultiplayerCombat**：完成独立 UE 5.8 工程、PlayerState ASC/Mixed 复制/LocalPredicted/ServerOnly/服务器权威伤害/击杀与重生、UBT 编译通过、Editor 资产生成（11 资产）、AutomationTest PASS + 真实双进程 ListenServer+Client UDP 联机同步验证 PASS、20 节教学 README 与 Git Commit
+- [x] **M8 / Demo08_AdvancedGameplay**：完成独立 UE 5.8 工程、Lyra 风格 `UAbilitySetDataAsset` + `UBossPhaseDataAsset`、3 阶段弱点切换与阶段盾、失衡破防事件、全管线 `ExecCalc`、Raid HUD 与胜负重开、UBT 编译通过、Editor 资产生成（13 资产）、AutomationTest 2/2 PASS、20 节教学 README 与 Git Commit
+- [x] **M9 / 最终审计与发布**：全仓库资产/体积/敏感信息与 `.gitignore` 核验完成，推送全部提交至 `https://github.com/nanyi233/UEGASTutorial`
 
 ## 阻塞任务（Blocked）
 - （当前无阻塞任务）

@@ -22,7 +22,7 @@
 | Demo05_ComboCombat | 完成 | PASS (0 错) | PASS (11 资产, 123KB) | PASS (2/2 AutomationTest) | 完成 (20 节 + 3 图) | 已提交 | 含输入缓存/连招窗口/派生/无敌闪避/受击打断 |
 | Demo06_ElementalCombat | 完成 | PASS (0 错) | PASS (11 资产, 126KB) | PASS (2/2 AutomationTest) | 完成 (20 节 + 3 图) | 已提交 | 含 Custom Context/TargetData/Melt/Overload/Superconduct |
 | Demo07_MultiplayerCombat | 完成 | PASS (0 错) | PASS (11 资产, 111KB) | PASS (AutomationTest + 真实双进程 ListenServer+Client) | 完成 (20 节 + 3 图) | 已提交 | 真实 UDP 17777 连接验证 Role=1/2/3 与 PlayerState ASC 同步 |
-| Demo08_AdvancedGameplay | 开发中 | 待验证 | 待验证 | 待验证 | 完成 (20 节 + 3 图) | 未提交 | - |
+| Demo08_AdvancedGameplay | 完成 | PASS (0 错) | PASS (13 资产, 128KB) | PASS (2/2 AutomationTest) | 完成 (20 节 + 3 图) | 已提交 | 含 DataAsset 技能包、3 阶段弱点切换、破防事件与 Victory 校验 |
 
 ---
 
@@ -87,4 +87,11 @@
     - Host 角色（SimulatedProxy）：`[ASC Init] Role=1 NetMode=3 Owner=MPCombatPlayerState_0 Avatar=MPCombatCharacter_1 HP=120 Mana=100`
     - Client 角色（AutonomousProxy）：`[ASC Init] Role=2 NetMode=3 Owner=MPCombatPlayerState_1 Avatar=MPCombatCharacter_0 HP=120 Mana=100`
   - **验证限制说明**：无头双进程验证了真实 UDP 连接、GameMode PostLogin、PlayerState ASC 跨机复制及双角色 `Role=1/2/3` 属性同步；交互式多窗口实时移动对射可在 UE 编辑器 PIE 设置 `Number of Players = 2`、`Play As Listen Server` 体验。
+
+### Demo08_AdvancedGameplay（2026-12-22）
+- **UBT 编译**：`Build.bat Demo08_AdvancedGameplayEditor Win64 Development -NoUBA` → `Result: Succeeded`（退出码 `0`）。
+- **Editor 资产生成**：`Scripts/GenerateAssets.py` → 退出码 `0`，生成 `Map_Demo08.umap`（圆形柱阵 Boss 竞技场）、`IMC_Demo08.uasset`、8 个 `IA_*.uasset` 与 3 个 `BP_*.uasset`（13 资产，总计 128 KB）。
+- **Automation Tests**：`Automation RunTests UEGASTutorial.Demo08` → 退出码 `0`：
+  - `UEGASTutorial.Demo08.DataDrivenAndStaggerBreak`：**Success**（验证 `UAdvancedAbilitySystemGlobals` 分配 `FAdvancedEffectContext`、`UAbilitySetDataAsset` 授予 5 技能、`InputTag` 路由触发 Frost→Fire Melt + 弱点命中、`StaggerGauge` 满槽通过 `Event.Boss.StaggerBreak` 激活 `UGA_BossStaggered` 进入 `State.Boss.Staggered`，以及 `DodgeShield` 净化 Burning 并赋予护盾和无敌帧）
+  - `UEGASTutorial.Demo08.BossPhasesAndVictory`：**Success**（验证 Boss Phase 1 Frost Sentinel (Weak: FIRE) → Phase 2 Storm Sovereign (Weak: ICE, +120 Shield) → Phase 3 Ashen Overlord (Weak: LIGHTNING, +150 Shield) 自动阶段切换与击杀进入 Victory）
 

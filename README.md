@@ -26,7 +26,7 @@
 | 05 | [Demo05_ComboCombat](Demo05_ComboCombat/) | 动作连招系统 | `GameplayEvent`、自定义 `AbilityTask`、连招窗口、输入缓存、闪避取消与受击打断 | 已完成 (已验证) |
 | 06 | [Demo06_ElementalCombat](Demo06_ElementalCombat/) | 元素技能与交互 | `TargetData`、自定义 `GameplayEffectContext`、多目标技能、元素反应矩阵 | 已完成 (已验证) |
 | 07 | [Demo07_MultiplayerCombat](Demo07_MultiplayerCombat/) | 多人联机战斗 | `PlayerState` ASC、`Mixed` 复制、`LocalPredicted` 预测、服务器权威伤害、双进程真实联机验证 | 已完成 (已验证) |
-| 08 | [Demo08_AdvancedGameplay](Demo08_AdvancedGameplay/) | 完整 GAS 框架 | 整合前 7 个 Demo + 数据驱动配置 + 模块化架构 + 3 阶段 Boss 战完整 ARPG 循环 | 验证中 |
+| 08 | [Demo08_AdvancedGameplay](Demo08_AdvancedGameplay/) | 完整 GAS 框架 | 整合前 7 个 Demo + 数据驱动配置 + 模块化架构 + 3 阶段 Boss 战完整 ARPG 循环 | 已完成 (已验证) |
 
 ---
 
