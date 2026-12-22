@@ -1,9 +1,9 @@
 # 项目进度日志（Progress）
 
-- **当前阶段**：M3（`Demo03_BuffDebuff`）已完成并验收 → 进入 M4（`Demo04_RPGProgression`）验证
+- **当前阶段**：M4（`Demo04_RPGProgression`）已完成并验收 → 进入 M5（`Demo05_ComboCombat`）验证
 - **目标引擎版本**：Unreal Engine 5.8.4（`E:\UE_5.8`）
-- **已完成 Demo**：3 / 8（`Demo01`, `Demo02`, `Demo03`）
-- **当前正在开发的 Demo**：`Demo04_RPGProgression`
+- **已完成 Demo**：4 / 8（`Demo01`, `Demo02`, `Demo03`, `Demo04`）
+- **当前正在开发的 Demo**：`Demo05_ComboCombat`
 
 ## 已完成的里程碑与 GAS 知识点
 
@@ -13,8 +13,8 @@
 | Demo01_BasicCombat | **已完成（编译+资产+测试全通过）** | ASC、IAbilitySystemInterface、AttributeSet、`IncomingDamage` Meta Attribute、Instant/Infinite GE、SetByCaller、UE 5.8 `UTargetTagsGameplayEffectComponent`、基础 GA、死亡阻断、HUD |
 | Demo02_AbilityCostCooldown | **已完成（编译+资产+测试全通过）** | GA 生命周期、Cost GE、Cooldown GE、`GetDynamicSpecSourceTags` InputTag 路由、`FGameplayEffectQuery` 冷却查询、`CancelAbilitiesWithTag` 取消、`EndAbility(bWasCancelled)` |
 | Demo03_BuffDebuff | **已完成（编译+资产+测试全通过）** | Instant/Duration/Infinite/Periodic GE、Stacking (上限5/刷新/衰减)、Shield 优先吸收、`URemoveOtherGameplayEffectComponent`、`UImmunityGameplayEffectComponent`、`UGameplayCueNotify_Static` |
-| Demo04_RPGProgression | 进行中（编译与验证中） | Base vs Current Value、`UExecCalc_RPGDamage`、`UMMC_LevelScaledMaxHealth`、`IncomingXP` 升级成长循环 |
-| Demo05_ComboCombat | 待开始 | GameplayEvent、AbilityTask、连招窗口、输入缓存、取消与打断 |
+| Demo04_RPGProgression | **已完成（编译+资产+测试全通过）** | Base vs Current Value、`UExecCalc_RPGDamage`（护甲减伤/暴击/等级缩放）、`UMMC_LevelScaledMaxHealth`、`IncomingXP` 升级成长循环 |
+| Demo05_ComboCombat | 进行中（编译与验证中） | 自定义 `UAbilityTask_ComboPhase`、`WaitGameplayEvent`、连招窗口、输入缓存、重击派生、无敌闪避取消与事件受击打断 |
 | Demo06_ElementalCombat | 待开始 | TargetData、Custom GE Context、多目标、元素状态组合反应 |
 | Demo07_MultiplayerCombat | 待开始 | PlayerState ASC、Mixed 复制、LocalPredicted、Prediction Key、服务器权威伤害、联机同步 |
 | Demo08_AdvancedGameplay | 待开始 | 数据驱动技能配置、模块化 GAS 架构、多阶段 Boss 战完整框架 |

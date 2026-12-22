@@ -18,7 +18,7 @@
 | Demo01_BasicCombat | 完成 | PASS (0 错) | PASS (10 资产, 121KB) | PASS (2/2 AutomationTest) | 完成 (20 节 + 3 图) | 已提交 | 人工交互 PIE 可在编辑器按 Alt+P 体验 |
 | Demo02_AbilityCostCooldown | 完成 | PASS (0 错) | PASS (14 资产, 134KB) | PASS (2/2 AutomationTest) | 完成 (20 节 + 3 图) | 已提交 | 含 Cost/CD/AlreadyActive/Cancel 全部校验 |
 | Demo03_BuffDebuff | 完成 | PASS (0 错) | PASS (13 资产, 126KB) | PASS (2/2 AutomationTest) | 完成 (20 节 + 3 图) | 已提交 | 含 Stacking/Shield/Slow/Cleanse/Immunity 校验 |
-| Demo04_RPGProgression | 待开发 | 未执行 | 未执行 | 未执行 | 未执行 | 未提交 | - |
+| Demo04_RPGProgression | 完成 | PASS (0 错) | PASS (12 资产, 112KB) | PASS (2/2 AutomationTest) | 完成 (20 节 + 3 图) | 已提交 | 含 ExecCalc/MMC/BaseVsCurrent/3波升级校验 |
 | Demo05_ComboCombat | 待开发 | 未执行 | 未执行 | 未执行 | 未执行 | 未提交 | - |
 | Demo06_ElementalCombat | 待开发 | 未执行 | 未执行 | 未执行 | 未执行 | 未提交 | - |
 | Demo07_MultiplayerCombat | 待开发 | 未执行 | 未执行 | 未执行 | 未执行 | 未提交 | 计划进行双实例真实联机验证 |
@@ -53,4 +53,11 @@
 - **Automation Tests**：`Automation RunTests UEGASTutorial.Demo03` → 退出码 `0`：
   - `UEGASTutorial.Demo03.StackingShieldSlow`：**Success**（验证 Infinite Vigor +20 MaxHP、Poison 5 层上限、FrostSlow 同步 MaxWalkSpeed 320、Shield 60 吸收 80 伤害溢出 20）
   - `UEGASTutorial.Demo03.CleanseImmunityVictory`：**Success**（验证 RemoveOtherGE 净化双 Debuff、ImmunityGE 拦截后续中毒、全清 3 守卫 Victory）
+
+### Demo04_RPGProgression（2026-12-22）
+- **UBT 编译**：`Build.bat Demo04_RPGProgressionEditor Win64 Development -NoUBA` → `Result: Succeeded`（首次即 0 错通过）。
+- **Editor 资产生成**：`Scripts/GenerateAssets.py` → 退出码 `0`，生成 `Map_Demo04.umap`、`IMC_Demo04.uasset`、7 个 `IA_*.uasset` 与 3 个 `BP_*.uasset`（总计 112 KB）。
+- **Automation Tests**：`Automation RunTests UEGASTutorial.Demo04` → 退出码 `0`：
+  - `UEGASTutorial.Demo04.ExecCalcAndBaseVsCurrent`：**Success**（验证 Armor 100 减伤 50%：24→12、WarCry Buff 仅改 CurrentValue 24→36 而 BaseValue 不变、增伤后 36→18）
+  - `UEGASTutorial.Demo04.XPAndWaveProgression`：**Success**（验证 Lv1→Lv2 MaxHP=180、Lv2→Lv3 MaxHP=215 及 3 波全清 Victory）
 
