@@ -20,7 +20,7 @@
 | Demo03_BuffDebuff | 完成 | PASS (0 错) | PASS (13 资产, 126KB) | PASS (2/2 AutomationTest) | 完成 (20 节 + 3 图) | 已提交 | 含 Stacking/Shield/Slow/Cleanse/Immunity 校验 |
 | Demo04_RPGProgression | 完成 | PASS (0 错) | PASS (12 资产, 112KB) | PASS (2/2 AutomationTest) | 完成 (20 节 + 3 图) | 已提交 | 含 ExecCalc/MMC/BaseVsCurrent/3波升级校验 |
 | Demo05_ComboCombat | 完成 | PASS (0 错) | PASS (11 资产, 123KB) | PASS (2/2 AutomationTest) | 完成 (20 节 + 3 图) | 已提交 | 含输入缓存/连招窗口/派生/无敌闪避/受击打断 |
-| Demo06_ElementalCombat | 待开发 | 未执行 | 未执行 | 未执行 | 未执行 | 未提交 | - |
+| Demo06_ElementalCombat | 完成 | PASS (0 错) | PASS (11 资产, 126KB) | PASS (2/2 AutomationTest) | 完成 (20 节 + 3 图) | 已提交 | 含 Custom Context/TargetData/Melt/Overload/Superconduct |
 | Demo07_MultiplayerCombat | 待开发 | 未执行 | 未执行 | 未执行 | 未执行 | 未提交 | 计划进行双实例真实联机验证 |
 | Demo08_AdvancedGameplay | 待开发 | 未执行 | 未执行 | 未执行 | 未执行 | 未提交 | - |
 
@@ -67,4 +67,12 @@
 - **Automation Tests**：`Automation RunTests UEGASTutorial.Demo05` → 退出码 `0`：
   - `UEGASTutorial.Demo05.ComboBufferAndInterrupt`：**Success**（验证输入缓存自动切入 Step 2、Step 3 终结技触发 `Event.Combat.HitReact` 打断敌方攻击并施加 `State.HitStun`）
   - `UEGASTutorial.Demo05.DodgeCancelBranchVictory`：**Success**（验证重击派生窗口校验、Dodge 取消攻击并无敌帧免伤、全清 3 Bruisers Victory）
+
+### Demo06_ElementalCombat（2026-12-22）
+- **UBT 编译**：`Build.bat Demo06_ElementalCombatEditor Win64 Development -NoUBA` → `Result: Succeeded`（退出码 `0`）。
+- **修复记录**：`UAbilitySystemGlobals` 声明为 `UCLASS(config = Game)`，将 `AbilitySystemGlobalsClassName` 移至 `Config/DefaultGame.ini` 后，`AllocGameplayEffectContext()` 立即正确分配自定义 `FElementalGameplayEffectContext`。
+- **Editor 资产生成**：`Scripts/GenerateAssets.py` → 退出码 `0`，生成 `Map_Demo06.umap`、`IMC_Demo06.uasset`、6 个 `IA_*.uasset` 与 3 个 `BP_*.uasset`（总计 126 KB）。
+- **Automation Tests**：`Automation RunTests UEGASTutorial.Demo06` → 退出码 `0`：
+  - `UEGASTutorial.Demo06.TargetDataAndElementalReactions`：**Success**（验证多目标 FrostNova、Fireball Melt 2.0x 解冻、Overload 1.75x、Superconduct 1.5x + `-30%` 减抗）
+  - `UEGASTutorial.Demo06.SquadClearVictory`：**Success**（验证融化连击清剿 4 魔像进入 Victory）
 

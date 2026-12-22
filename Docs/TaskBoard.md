@@ -3,10 +3,9 @@
 > 本看板随每个阶段实时更新。
 
 ## 正在执行（In Progress）
-- [ ] **M6 / Demo06_ElementalCombat**：TargetData、自定义 GameplayEffectContext、多目标元素技能与元素反应系统
+- [ ] **M7 / Demo07_MultiplayerCombat**：PlayerState ASC、Mixed 复制、LocalPredicted 预测、服务器权威伤害与双人联机验证
 
 ## 待完成（Pending）
-- [ ] **M7 / Demo07_MultiplayerCombat**：PlayerState ASC、Mixed 复制、LocalPredicted 预测、服务器权威伤害与双人联机验证
 - [ ] **M8 / Demo08_AdvancedGameplay**：数据驱动 3 阶段 Boss 战完整 GAS Gameplay Framework
 - [ ] **M9 / 最终审计与发布**：汇总文档、校验无敏感信息与产物泄漏、推送至 `https://github.com/nanyi233/UEGASTutorial`
 
@@ -19,6 +18,7 @@
 - [x] **M3 / Demo03_BuffDebuff**：完成独立 UE 5.8 工程、四种 GE 策略/Stacking/护盾/净化/免疫/GameplayCue、UBT 编译通过、Editor 资产生成（13 资产）、AutomationTest 2/2 PASS、20 节教学 README 与 Git Commit
 - [x] **M4 / Demo04_RPGProgression**：完成独立 UE 5.8 工程、Base vs Current/ExecCalc/MMC/XP升级/3波成长、UBT 编译通过、Editor 资产生成（12 资产）、AutomationTest 2/2 PASS、20 节教学 README 与 Git Commit
 - [x] **M5 / Demo05_ComboCombat**：完成独立 UE 5.8 工程、自定义 AbilityTask/WaitGameplayEvent/3段连招/输入缓存/重击派生/闪避取消/受击打断、UBT 编译通过、Editor 资产生成（11 资产）、AutomationTest 2/2 PASS、20 节教学 README 与 Git Commit
+- [x] **M6 / Demo06_ElementalCombat**：完成独立 UE 5.8 工程、TargetData 多目标/Custom EffectContext/AbilitySystemGlobals/Melt+Overload+Superconduct、UBT 编译通过、Editor 资产生成（11 资产）、AutomationTest 2/2 PASS、20 节教学 README 与 Git Commit
 
 ## 阻塞任务（Blocked）
 - （当前无阻塞任务）
