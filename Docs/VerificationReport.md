@@ -21,8 +21,8 @@
 | Demo04_RPGProgression | 完成 | PASS (0 错) | PASS (12 资产, 112KB) | PASS (2/2 AutomationTest) | 完成 (20 节 + 3 图) | 已提交 | 含 ExecCalc/MMC/BaseVsCurrent/3波升级校验 |
 | Demo05_ComboCombat | 完成 | PASS (0 错) | PASS (11 资产, 123KB) | PASS (2/2 AutomationTest) | 完成 (20 节 + 3 图) | 已提交 | 含输入缓存/连招窗口/派生/无敌闪避/受击打断 |
 | Demo06_ElementalCombat | 完成 | PASS (0 错) | PASS (11 资产, 126KB) | PASS (2/2 AutomationTest) | 完成 (20 节 + 3 图) | 已提交 | 含 Custom Context/TargetData/Melt/Overload/Superconduct |
-| Demo07_MultiplayerCombat | 待开发 | 未执行 | 未执行 | 未执行 | 未执行 | 未提交 | 计划进行双实例真实联机验证 |
-| Demo08_AdvancedGameplay | 待开发 | 未执行 | 未执行 | 未执行 | 未执行 | 未提交 | - |
+| Demo07_MultiplayerCombat | 完成 | PASS (0 错) | PASS (11 资产, 111KB) | PASS (AutomationTest + 真实双进程 ListenServer+Client) | 完成 (20 节 + 3 图) | 已提交 | 真实 UDP 17777 连接验证 Role=1/2/3 与 PlayerState ASC 同步 |
+| Demo08_AdvancedGameplay | 开发中 | 待验证 | 待验证 | 待验证 | 完成 (20 节 + 3 图) | 未提交 | - |
 
 ---
 
@@ -75,4 +75,16 @@
 - **Automation Tests**：`Automation RunTests UEGASTutorial.Demo06` → 退出码 `0`：
   - `UEGASTutorial.Demo06.TargetDataAndElementalReactions`：**Success**（验证多目标 FrostNova、Fireball Melt 2.0x 解冻、Overload 1.75x、Superconduct 1.5x + `-30%` 减抗）
   - `UEGASTutorial.Demo06.SquadClearVictory`：**Success**（验证融化连击清剿 4 魔像进入 Victory）
+
+### Demo07_MultiplayerCombat（2026-12-22）
+- **UBT 编译**：`Build.bat Demo07_MultiplayerCombatEditor Win64 Development -NoUBA` → `Result: Succeeded`（首次即 0 错通过，耗时 99.46s）。
+- **Editor 资产生成**：`Scripts/GenerateAssets.py` → 退出码 `0`，生成 `Map_Demo07.umap`、`IMC_Demo07.uasset`、6 个 `IA_*.uasset` 与 3 个 `BP_*.uasset`（11 资产，总计 111 KB）。
+- **Automation Tests**：`Automation RunTests UEGASTutorial.Demo07` → 退出码 `0`：
+  - `UEGASTutorial.Demo07.PlayerStateASCAndServerAuthority`：**Success**（验证 PlayerState ASC 绑定、Server 权威伤害 120→85→50→15→0、重生后沿用同一 PlayerState ASC 重绑新 Pawn 及 `ServerOnly` 治疗）
+- **真实双进程 ListenServer + Client 联机同步验证**：
+  - 进程 1（Listen Server）：`UnrealEditor-Cmd.exe ... /Game/Maps/Map_Demo07?listen -game -port=17777 -NullRHI` → 成功监听 `0.0.0.0:17777`（`NetMode=2 NM_ListenServer`），接收本机玩家与远端客户端 `127.0.0.1:56098`，日志记录 `Total Players=2` 与 `Join succeeded`。
+  - 进程 2（Remote Client）：`UnrealEditor-Cmd.exe ... 127.0.0.1:17777 -game -NullRHI` → 收到 `Welcomed by server`，加载 `Map_Demo07`，通过 `OnRep_PlayerState` 真实同步并初始化全部两个玩家的 GAS 状态：
+    - Host 角色（SimulatedProxy）：`[ASC Init] Role=1 NetMode=3 Owner=MPCombatPlayerState_0 Avatar=MPCombatCharacter_1 HP=120 Mana=100`
+    - Client 角色（AutonomousProxy）：`[ASC Init] Role=2 NetMode=3 Owner=MPCombatPlayerState_1 Avatar=MPCombatCharacter_0 HP=120 Mana=100`
+  - **验证限制说明**：无头双进程验证了真实 UDP 连接、GameMode PostLogin、PlayerState ASC 跨机复制及双角色 `Role=1/2/3` 属性同步；交互式多窗口实时移动对射可在 UE 编辑器 PIE 设置 `Number of Players = 2`、`Play As Listen Server` 体验。
 

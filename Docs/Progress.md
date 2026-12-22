@@ -1,9 +1,9 @@
 # 项目进度日志（Progress）
 
-- **当前阶段**：M6（`Demo06_ElementalCombat`）已完成并验收 → 进入 M7（`Demo07_MultiplayerCombat`）验证
+- **当前阶段**：M7（`Demo07_MultiplayerCombat`）已完成并验收 → 进入 M8（`Demo08_AdvancedGameplay`）构建验证
 - **目标引擎版本**：Unreal Engine 5.8.4（`E:\UE_5.8`）
-- **已完成 Demo**：6 / 8（`Demo01` ~ `Demo06`）
-- **当前正在开发的 Demo**：`Demo07_MultiplayerCombat`
+- **已完成 Demo**：7 / 8（`Demo01` ~ `Demo07`）
+- **当前正在开发的 Demo**：`Demo08_AdvancedGameplay`
 
 ## 已完成的里程碑与 GAS 知识点
 
@@ -16,8 +16,8 @@
 | Demo04_RPGProgression | **已完成（编译+资产+测试全通过）** | Base vs Current Value、`UExecCalc_RPGDamage`（护甲减伤/暴击/等级缩放）、`UMMC_LevelScaledMaxHealth`、`IncomingXP` 升级成长循环 |
 | Demo05_ComboCombat | **已完成（编译+资产+测试全通过）** | 自定义 `UAbilityTask_ComboPhase`、`WaitGameplayEvent`、连招窗口、输入缓存、重击派生、无敌闪避取消与 `FAbilityTriggerData` 事件受击打断 |
 | Demo06_ElementalCombat | **已完成（编译+资产+测试全通过）** | `FGameplayAbilityTargetData_ActorArray`、自定义 `FElementalGameplayEffectContext`、`UAbilitySystemGlobals` (`DefaultGame.ini`)、Melt/Overload/Superconduct 元素反应矩阵 |
-| Demo07_MultiplayerCombat | 进行中（编译与联机验证中） | PlayerState ASC、`Mixed` 复制、`LocalPredicted` vs `ServerOnly`、服务器权威伤害、双进程真实 Server+Client 验证 |
-| Demo08_AdvancedGameplay | 待开始 | 数据驱动技能配置、模块化 GAS 架构、多阶段 Boss 战完整框架 |
+| Demo07_MultiplayerCombat | **已完成（编译+资产+测试+双进程真实联机全通过）** | PlayerState ASC、`Mixed` 复制、`LocalPredicted` vs `ServerOnly`、服务器权威伤害、双进程真实 ListenServer+Client UDP 同步 |
+| Demo08_AdvancedGameplay | 进行中（编译与验证中） | 数据驱动技能配置（`UAbilitySetDataAsset` / `UBossPhaseDataAsset`）、模块化 GAS 架构、3 阶段 Boss 战完整框架 |
 
 ## 已解决的问题
 1. **仓库历史保护**：识别到远端仓库根目录已包含 UE 5.3 `MyProject3` 与 403.5MB 资产；采用保留既有目录不动 + 新建 8 个轻量化独立 UE 5.8 工程的方案，避免覆盖且避免 Git 仓库体积膨胀。
