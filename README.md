@@ -23,8 +23,8 @@
 | 02 | [Demo02_AbilityCostCooldown](Demo02_AbilityCostCooldown/) | 技能资源与冷却 | GA 生命周期、Cost GE、Cooldown GE、Tag 阻塞/取消、Enhanced Input Tag 驱动、技能状态 UI | 已完成 (已验证) |
 | 03 | [Demo03_BuffDebuff](Demo03_BuffDebuff/) | Buff 与 Debuff | Instant/Duration/Infinite/Periodic GE、Stacking、免疫、净化移除、GameplayCue 表现 | 已完成 (已验证) |
 | 04 | [Demo04_RPGProgression](Demo04_RPGProgression/) | RPG 属性成长 | Base vs Current Value、`ExecCalc` 伤害公式、`MMC`、XP 与升级属性成长循环 | 已完成 (已验证) |
-| 05 | [Demo05_ComboCombat](Demo05_ComboCombat/) | 动作连招系统 | `GameplayEvent`、自定义 `AbilityTask`、连招窗口、输入缓存、闪避取消与受击打断 | 开发中 |
-| 06 | [Demo06_ElementalCombat](Demo06_ElementalCombat/) | 元素技能与交互 | `TargetData`、自定义 `GameplayEffectContext`、多目标技能、元素反应矩阵 | 规划中 |
+| 05 | [Demo05_ComboCombat](Demo05_ComboCombat/) | 动作连招系统 | `GameplayEvent`、自定义 `AbilityTask`、连招窗口、输入缓存、闪避取消与受击打断 | 已完成 (已验证) |
+| 06 | [Demo06_ElementalCombat](Demo06_ElementalCombat/) | 元素技能与交互 | `TargetData`、自定义 `GameplayEffectContext`、多目标技能、元素反应矩阵 | 开发中 |
 | 07 | [Demo07_MultiplayerCombat](Demo07_MultiplayerCombat/) | 多人联机战斗 | `PlayerState` ASC、`Mixed` 复制、`LocalPredicted` 预测、服务器权威伤害、联机一致性验证 | 规划中 |
 | 08 | [Demo08_AdvancedGameplay](Demo08_AdvancedGameplay/) | 完整 GAS 框架 | 整合前 7 个 Demo + 数据驱动配置 + 模块化架构 + 3 阶段 Boss 战完整 ARPG 循环 | 规划中 |
 
